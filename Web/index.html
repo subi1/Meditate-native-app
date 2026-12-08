@@ -1529,7 +1529,15 @@
         // ============ INIT ============
         function init() { loadSettings(); initEvents(); registerSW(); els.progressRing.style.strokeDasharray = CIRCUMFERENCE_TIMER; els.progressRing.style.strokeDashoffset = CIRCUMFERENCE_TIMER; els.breathProgress.style.strokeDasharray = CIRCUMFERENCE_BREATH; els.breathProgress.style.strokeDashoffset = CIRCUMFERENCE_BREATH; if (window.navigator.standalone === true) document.body.classList.add('standalone'); }
 
-        async function registerSW() { if ('serviceWorker' in navigator) { try { const reg = await navigator.serviceWorker.register('sw.js', { scope: '/meditate/' }); console.log('SW registered:', reg.scope); } catch (e) { console.warn('SW registration failed:', e); } } }
+        async function registerSW() {
+            if ('serviceWorker' in navigator) {
+                try {
+                    const basePath = '/Meditate-native-app/Web/';
+                    const reg = await navigator.serviceWorker.register('sw.js', { scope: basePath });
+                    console.log('SW registered:', reg.scope);
+                } catch (e) { console.warn('SW registration failed:', e); }
+            }
+        }
 
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
     </script>

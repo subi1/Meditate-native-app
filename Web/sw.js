@@ -1,5 +1,5 @@
-const CACHE_NAME = 'meditate-v1';
-const BASE = '/';
+const CACHE_NAME = 'meditate-v2';
+const BASE = '/Meditate-native-app/Web/';
 const ASSETS = [
     BASE,
     BASE + 'index.html',
