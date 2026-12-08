@@ -1129,6 +1129,10 @@
             customCyclesVal: document.getElementById('customCyclesVal'),
         };
 
+        // Initialize tabPanels and tabBtns objects
+        els.tabPanels = {};
+        els.tabBtns = {};
+
         // Populate tab panels/btns
         ['timer', 'guided', 'breathing', 'stats'].forEach(tab => {
             els.tabPanels[tab] = document.getElementById(`tab-${tab}`);
