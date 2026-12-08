@@ -1,0 +1,3 @@
+import SwiftUI
+struct ScaleButtonStyle: ButtonStyle { func makeBody(configuration: Configuration) -> some View { configuration.label.scaleEffect(configuration.isPressed ? 0.96 : 1).animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed) } }
+struct PressableButtonStyle: ButtonStyle { let scale: CGFloat; init(scale: CGFloat = 0.96) { self.scale = scale } func makeBody(configuration: Configuration) -> some View { configuration.label.scaleEffect(configuration.isPressed ? scale : 1).animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed) } }
