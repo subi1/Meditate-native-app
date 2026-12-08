@@ -1373,12 +1373,17 @@
             const categories = state.guidedFilter === 'all' ? Object.keys(GUIDED_SESSIONS) : [state.guidedFilter];
             els.guidedCategories.innerHTML = categories.map(cat => {
                 const sessions = GUIDED_SESSIONS[cat]; const icon = ICON_PATHS[CATEGORY_ICONS[cat]] || ''; const color = sessions[0]?.color || 'var(--accent)';
-                return `<div class="category-section"><div class="category-header"><h2 style="display:flex;align-items:center;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" aria-hidden="true">${icon}</svg>${CATEGORY_LABELS[cat]}</h2></div><div class="session-list">${sessions.map(s => `<button class="session-card" data-session="${s.id}" data-category="${cat}" aria-label="${s.title}, ${formatDuration(s.duration)}, by ${s.teacher}"><div class="session-icon" style="background:${s.color};"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICON_PATHS[s.icon] || ''}</svg></div><div class="session-info"><div class="session-title">${s.title}</div><div class="session-meta"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${formatDuration(s.duration)}</span><span>${s.teacher}</span></div></div><button class="play-btn" aria-label="Play ${s.title}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></button></button>`).join('')}</div></div>`;
+                return `<div class="category-section"><div class="category-header"><h2 style="display:flex;align-items:center;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" aria-hidden="true">${icon}</svg>${CATEGORY_LABELS[cat]}</h2></div><div class="session-list">${sessions.map(s => `<div class="session-card" data-session="${s.id}" data-category="${cat}" tabindex="0" role="button" aria-label="${s.title}, ${formatDuration(s.duration)}, by ${s.teacher}"><div class="session-icon" style="background:${s.color};"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICON_PATHS[s.icon] || ''}</svg></div><div class="session-info"><div class="session-title">${s.title}</div><div class="session-meta"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${formatDuration(s.duration)}</span><span>${s.teacher}</span></div></div><button class="play-btn" aria-label="Play ${s.title}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></button></div>`).join('')}</div></div>`;
             }).join('');
 
             els.guidedCategories.querySelectorAll('.session-card').forEach(card => {
-                card.addEventListener('click', (e) => { if (e.target.closest('.play-btn')) return; playGuided(card.dataset.session, card.dataset.category); });
-                card.querySelector('.play-btn').addEventListener('click', (e) => { e.stopPropagation(); playGuided(card.dataset.session, card.dataset.category); });
+                const playBtn = card.querySelector('.play-btn');
+                const handler = () => playGuided(card.dataset.session, card.dataset.category);
+                card.addEventListener('click', handler);
+                card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+                if (playBtn) {
+                    playBtn.addEventListener('click', (e) => { e.stopPropagation(); handler(); });
+                }
             });
         }
 
