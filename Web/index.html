@@ -1135,9 +1135,6 @@
             els.tabBtns[tab] = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
         });
 
-        const CIRCUMFERENCE_TIMER = 2 * Math.PI * 128;
-        const CIRCUMFERENCE_BREATH = 2 * Math.PI * 120;
-
         let timers = { timer: null, breath: null, prepare: null };
         let guidedAudio = null;
         let guidedPlaying = false;
