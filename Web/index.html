@@ -960,6 +960,10 @@
     <div class="modal-overlay completion-modal" id="completionModal" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
         <div class="modal">
             <div class="modal-handle" aria-hidden="true"></div>
+            <div class="modal-header">
+                <h2 class="modal-title" id="completionTitle">Session Complete</h2>
+                <button class="close-btn" id="completionCloseBtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+            </div>
             <div class="modal-body">
                 <div class="completion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5"/></svg></div>
                 <h2 class="completion-title" id="completionTitle">Session Complete</h2>
@@ -967,7 +971,7 @@
                     <div class="completion-stat"><div class="value" id="compDuration">10:00</div><div class="label">Duration</div></div>
                     <div class="completion-stat"><div class="value" id="compStreak">1</div><div class="label">Streak</div></div>
                 </div>
-                <button class="completion-btn" id="completionCloseBtn">Continue</button>
+                <button class="completion-btn" id="completionConfirmBtn">Continue</button>
             </div>
         </div>
     </div>
@@ -1243,6 +1247,7 @@
             compDuration: document.getElementById('compDuration'),
             compStreak: document.getElementById('compStreak'),
             completionCloseBtn: document.getElementById('completionCloseBtn'),
+            completionConfirmBtn: document.getElementById('completionConfirmBtn'),
         };
 
         // Initialize tabPanels and tabBtns objects
@@ -1639,7 +1644,7 @@
 
             ['bgAudioEnabled','hapticEnabled','wakeLockEnabled','autoSaveEnabled'].forEach(key => { const toggle = document.getElementById(key.replace('Enabled','Toggle')); const handler = () => handleSettingChange(key, !toggle.classList.contains('active')); toggle.addEventListener('click', handler); toggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } }); });
 
-            els.completionCloseBtn.addEventListener('click', () => closeModal(els.completionModal));
+            els.completionConfirmBtn.addEventListener('click', () => closeModal(els.completionModal));
 
             document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.code === 'Space') { const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab; if (activeTab === 'timer') { e.preventDefault(); toggleTimer(); } else if (activeTab === 'breathing') { e.preventDefault(); toggleBreathing(); } } });
 
